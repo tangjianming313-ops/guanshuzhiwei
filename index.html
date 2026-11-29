@@ -748,7 +748,62 @@ header{
  #filters #batchText{height:220px!important}
 }
 </style>
-</head><body><header><div class="wrap"><div><div class="logo"><span class="brand-emblem" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M5 20Q20 3 35 20Q20 37 5 20Z" fill="none" stroke="#E4F4FF" stroke-width="2.7" stroke-linejoin="round"/><circle cx="20" cy="20" r="7.5" fill="#D2EBF9"/><circle cx="20" cy="20" r="3.1" fill="#4A9AC6"/></svg></span><span class="brand-wordmark">观数知微</span></div><div class="sub">INSIGHTDIGITS · 数据研究平台</div></div><div class="ref-status"><span class="ref-dot"></span><div><strong>数据状态</strong><small>请查看开奖页</small></div></div><button class="ref-refresh" type="button" aria-label="刷新开奖数据" onclick="loadAutomaticDraws()">⟳</button></div></header><main class="wrap"><nav><button class="active" data-tab="overview">数据总览</button><button data-tab="strategy789">三套策略 · 新版</button><button data-tab="filters">大模型算法排码</button><button data-tab="backtest">历史回测</button><button data-tab="tasks">任务与公告</button><button data-tab="draw">开奖动态</button></nav>
+<style id="gs-premium-ui-styles">
+/* ===== GUANSHU DESIGN SYSTEM · 2026 premium UI layer ===== */
+:root{
+ --gs-ink:#102d4d;--gs-muted:#69839b;--gs-blue:#176fe5;--gs-cyan:#22a6d8;
+ --gs-line:rgba(134,174,207,.24);--gs-glass:rgba(255,255,255,.78);
+ --gs-shadow:0 14px 42px rgba(24,74,120,.09),0 2px 8px rgba(24,74,120,.045);
+ --gs-radius:20px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{isolation:isolate;position:relative;background:
+ radial-gradient(ellipse at 12% 4%,rgba(77,170,242,.12),transparent 34%),
+ radial-gradient(ellipse at 88% 22%,rgba(120,151,255,.10),transparent 32%),
+ linear-gradient(145deg,#f7fbff 0%,#eff6fc 52%,#f8fbff 100%)!important;color:var(--gs-ink)!important}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.17;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E")}
+#gs-ambient{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.42}
+header{background:rgba(255,255,255,.78)!important;border-bottom:1px solid rgba(164,193,219,.34)!important;box-shadow:0 8px 30px rgba(34,86,130,.055)!important;backdrop-filter:blur(22px) saturate(155%)!important;-webkit-backdrop-filter:blur(22px) saturate(155%)!important}
+header>.wrap{min-height:74px!important}
+.panel,.sync-board,#overview>.premium-overview,#overview>.premium-recent{
+ background:var(--gs-glass)!important;border:1px solid rgba(255,255,255,.9)!important;
+ box-shadow:var(--gs-shadow),inset 0 1px 0 rgba(255,255,255,.92)!important;
+ backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+ border-radius:var(--gs-radius)!important;transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s ease,border-color .28s ease;
+}
+.panel:hover,.sync-board:hover{box-shadow:0 18px 48px rgba(24,74,120,.12),inset 0 1px 0 #fff!important}
+.metric{border:1px solid rgba(195,218,238,.66)!important;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(237,247,255,.86))!important;box-shadow:0 4px 16px rgba(30,91,145,.045),inset 0 1px 0 #fff!important;border-radius:15px!important;transition:transform .22s ease,box-shadow .22s ease}
+.metric:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(30,91,145,.09)!important}
+.btn,nav button,.sync-actions button,.mobile-bottom-nav button,.premium-shortcuts button,.premium-action,.premium-recent-body button{
+ transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease,background-color .2s ease,border-color .2s ease,filter .2s ease!important
+}
+.btn:hover,.premium-action:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(15,101,190,.2)!important;filter:saturate(1.08)}
+button:active,.btn:active{transform:scale(.975)!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(27,143,225,.3)!important;outline-offset:2px}
+input,select,textarea{border-radius:12px!important;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+input:focus,select:focus,textarea:focus{border-color:#69b6e8!important;box-shadow:0 0 0 4px rgba(44,150,220,.10)!important}
+nav button{border-radius:12px!important}
+.draw-ball{box-shadow:inset 0 2px 5px #ffffff55,0 7px 18px rgba(18,105,183,.2)!important}
+.premium-shortcuts button{box-shadow:0 5px 18px rgba(26,86,138,.055)!important}
+.premium-shortcuts button:hover{transform:translateY(-3px);border-color:#b9d9f1!important;box-shadow:0 12px 25px rgba(26,86,138,.11)!important}
+.sync-pill{backdrop-filter:blur(8px)}
+/* Unified status feedback */
+.gs-toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:9999;max-width:min(92vw,460px);padding:12px 17px;border-radius:14px;background:rgba(15,42,69,.92);color:#fff;font-size:13px;font-weight:650;box-shadow:0 12px 35px #0b315044;backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+.gs-toast.show{opacity:1;transform:translate(-50%,0)}
+.gs-reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.25,1)}
+.gs-reveal.gs-visible{opacity:1;transform:translateY(0)}
+@media(max-width:750px){
+ body{background:radial-gradient(ellipse at 50% 0,rgba(72,160,231,.11),transparent 38%),linear-gradient(160deg,#f7fbff,#eff6fc 70%,#f8fbff)!important}
+ #gs-ambient{opacity:.2}
+ .panel,.sync-board,#overview>.premium-overview,#overview>.premium-recent{backdrop-filter:blur(14px) saturate(135%);-webkit-backdrop-filter:blur(14px) saturate(135%);border-radius:18px!important}
+ .metric:hover,.panel:hover,.sync-board:hover{transform:none}
+ .gs-toast{bottom:calc(82px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ #gs-ambient{display:none!important}.gs-reveal{opacity:1;transform:none}
+}
+</style></head><body><header><div class="wrap"><div><div class="logo"><span class="brand-emblem" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M5 20Q20 3 35 20Q20 37 5 20Z" fill="none" stroke="#E4F4FF" stroke-width="2.7" stroke-linejoin="round"/><circle cx="20" cy="20" r="7.5" fill="#D2EBF9"/><circle cx="20" cy="20" r="3.1" fill="#4A9AC6"/></svg></span><span class="brand-wordmark">观数知微</span></div><div class="sub">INSIGHTDIGITS · 数据研究平台</div></div><div class="ref-status"><span class="ref-dot"></span><div><strong>数据状态</strong><small>请查看开奖页</small></div></div><button class="ref-refresh" type="button" aria-label="刷新开奖数据" onclick="loadAutomaticDraws()">⟳</button></div></header><main class="wrap"><nav><button class="active" data-tab="overview">数据总览</button><button data-tab="strategy789">三套策略 · 新版</button><button data-tab="filters">大模型算法排码</button><button data-tab="backtest">历史回测</button><button data-tab="tasks">任务与公告</button><button data-tab="draw">开奖动态</button></nav>
 <section id="overview"><div id="homePoemBanner" class="brand-hero" role="region" aria-label="观数知微品牌介绍">
   <div class="brand-hero-copy">
     <div class="brand-eyebrow">INSIGHTDIGITS · DATA RESEARCH</div>
@@ -981,4 +1036,46 @@ window.addEventListener('load',function(){
     }
   }catch(err){console.error('数据恢复失败',err);var box=document.getElementById('startupError');if(!box){box=document.createElement('div');box.id='startupError';document.body.appendChild(box)}box.style.cssText='position:fixed;top:75px;left:12px;right:12px;z-index:9999;background:#fff1ed;border:1px solid #e9a399;border-radius:12px;padding:12px;color:#a32822;font:14px/1.5 sans-serif';box.textContent='号码恢复失败：'+err.message}
 });
-</script><script id="factor11-return-link">window.addEventListener('load',function(){var name=new URLSearchParams(location.search).get('tab');if(['filters','tasks','backtest','draw','overview'].includes(name)){var tab=document.querySelector('main nav button[data-tab="'+name+'"]');if(tab)tab.click()}})</script><script defer src="./ops-center.js?v=1"></script><script defer src="./ad-popup.js"></script><script id="pwa-install-v1">(function(){if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=17').catch(e=>console.warn('PWA registration failed',e)))}let promptEvent=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;const b=document.getElementById('pwaInstallBtn');if(b)b.hidden=false});window.addEventListener('appinstalled',()=>{promptEvent=null;const b=document.getElementById('pwaInstallBtn');if(b)b.hidden=true});const b=document.createElement('button');b.id='pwaInstallBtn';b.type='button';b.textContent='安装到手机';b.hidden=true;b.style.cssText='position:fixed;right:16px;bottom:18px;z-index:30;border:0;border-radius:999px;background:#1678d4;color:white;font-weight:750;padding:12px 18px;box-shadow:0 5px 22px #123b5e35';b.onclick=async()=>{if(!promptEvent)return;promptEvent.prompt();await promptEvent.userChoice;promptEvent=null;b.hidden=true};document.body.appendChild(b)})();</script><script src="./strategy789.js?v=11"></script></body></html>
+</script><script id="factor11-return-link">window.addEventListener('load',function(){var name=new URLSearchParams(location.search).get('tab');if(['filters','tasks','backtest','draw','overview'].includes(name)){var tab=document.querySelector('main nav button[data-tab="'+name+'"]');if(tab)tab.click()}})</script><script defer src="./ops-center.js?v=1"></script><script defer src="./ad-popup.js"></script><script id="pwa-install-v1">(function(){if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=17').catch(e=>console.warn('PWA registration failed',e)))}let promptEvent=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;const b=document.getElementById('pwaInstallBtn');if(b)b.hidden=false});window.addEventListener('appinstalled',()=>{promptEvent=null;const b=document.getElementById('pwaInstallBtn');if(b)b.hidden=true});const b=document.createElement('button');b.id='pwaInstallBtn';b.type='button';b.textContent='安装到手机';b.hidden=true;b.style.cssText='position:fixed;right:16px;bottom:18px;z-index:30;border:0;border-radius:999px;background:#1678d4;color:white;font-weight:750;padding:12px 18px;box-shadow:0 5px 22px #123b5e35';b.onclick=async()=>{if(!promptEvent)return;promptEvent.prompt();await promptEvent.userChoice;promptEvent=null;b.hidden=true};document.body.appendChild(b)})();</script><script src="./strategy789.js?v=11"></script>
+<!-- Ambient 3D layer: graceful fallback when WebGL/Three.js is unavailable -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script id="gs-premium-ui">
+(()=> {
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const mobile=window.matchMedia&&window.matchMedia('(max-width: 750px)').matches;
+ const addAmbient=()=>{
+   if(reduced||!window.THREE||document.getElementById('gs-ambient'))return;
+   try{
+    const THREE=window.THREE,canvas=document.createElement('canvas');canvas.id='gs-ambient';document.body.prepend(canvas);
+    const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!mobile,powerPreference:'low-power'});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?1:1.35));
+    const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,100);
+    camera.position.z=24;
+    const count=mobile?260:680,positions=new Float32Array(count*3);
+    for(let i=0;i<count;i++){positions[i*3]=(Math.random()-.5)*38;positions[i*3+1]=(Math.random()-.5)*25;positions[i*3+2]=(Math.random()-.5)*15}
+    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+    const mat=new THREE.PointsMaterial({color:0x58a9df,size:mobile?.045:.065,transparent:true,opacity:.62,sizeAttenuation:true});
+    const points=new THREE.Points(geo,mat);scene.add(points);
+    const group=new THREE.Group();scene.add(group);
+    const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(2.2,1),new THREE.MeshBasicMaterial({color:0x4b9bd0,wireframe:true,transparent:true,opacity:.12}));
+    wire.position.set(9,3,-5);group.add(wire);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(2.4,.012,6,90),new THREE.MeshBasicMaterial({color:0x68b8e5,transparent:true,opacity:.22}));
+    ring.position.set(-10,-4,-4);ring.rotation.x=.8;group.add(ring);
+    let w=0,h=0,raf=0,visible=true;const resize=()=>{w=innerWidth;h=innerHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};
+    resize();const onScroll=()=>{const y=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);camera.position.y=-y*1.1};
+    addEventListener('resize',resize,{passive:true});addEventListener('scroll',onScroll,{passive:true});
+    document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(visible)draw();else cancelAnimationFrame(raf)});
+    const draw=()=>{if(!visible)return;raf=requestAnimationFrame(draw);points.rotation.y+=.00022;points.rotation.x+=.00008;group.rotation.y+=.0012;group.rotation.z+=.00035;renderer.render(scene,camera)};
+    draw();
+   }catch(e){console.info('3D ambient disabled; CSS background remains active.',e)}
+ };
+ const init=()=>{
+  const toast=document.createElement('div');toast.className='gs-toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast);
+  window.gsToast=(message)=>{toast.textContent=String(message||'操作已完成');toast.classList.add('show');clearTimeout(window.__gsToastTimer);window.__gsToastTimer=setTimeout(()=>toast.classList.remove('show'),2200)};
+  const revealTargets=[...document.querySelectorAll('main section,.panel,.sync-board,.premium-overview,.premium-recent')];
+  if('IntersectionObserver'in window&&!reduced){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('gs-visible');io.unobserve(e.target)}}),{threshold:.06,rootMargin:'0px 0px -24px 0px'});revealTargets.forEach((el,i)=>{if(i>0){el.classList.add('gs-reveal');io.observe(el)}else el.classList.add('gs-visible')})}else revealTargets.forEach(el=>el.classList.add('gs-visible'));
+  if(!mobile)addAmbient();else if(!reduced)addAmbient();
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script></body></html>
