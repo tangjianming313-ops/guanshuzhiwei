@@ -803,7 +803,41 @@ nav button{border-radius:12px!important}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  #gs-ambient{display:none!important}.gs-reveal{opacity:1;transform:none}
 }
-</style></head><body><header><div class="wrap"><div><div class="logo"><span class="brand-emblem" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M5 20Q20 3 35 20Q20 37 5 20Z" fill="none" stroke="#E4F4FF" stroke-width="2.7" stroke-linejoin="round"/><circle cx="20" cy="20" r="7.5" fill="#D2EBF9"/><circle cx="20" cy="20" r="3.1" fill="#4A9AC6"/></svg></span><span class="brand-wordmark">观数知微</span></div><div class="sub">INSIGHTDIGITS · 数据研究平台</div></div><div class="ref-status"><span class="ref-dot"></span><div><strong>数据状态</strong><small>请查看开奖页</small></div></div><button class="ref-refresh" type="button" aria-label="刷新开奖数据" onclick="loadAutomaticDraws()">⟳</button></div></header><main class="wrap"><nav><button class="active" data-tab="overview">数据总览</button><button data-tab="strategy789">三套策略 · 新版</button><button data-tab="filters">大模型算法排码</button><button data-tab="backtest">历史回测</button><button data-tab="tasks">任务与公告</button><button data-tab="draw">开奖动态</button></nav>
+</style>
+<style id="gs-visible-redesign-v2">
+/* Visible redesign pass: high-contrast hierarchy, glass surfaces and clear version marker. */
+:root{--gs-ink:#102b49;--gs-blue:#176fe5;--gs-glass:rgba(255,255,255,.76);--gs-shadow:0 18px 54px rgba(17,64,108,.12)}
+body{background:radial-gradient(ellipse at 8% 8%,#dcefff 0,transparent 34%),radial-gradient(ellipse at 92% 35%,#e4eaff 0,transparent 30%),linear-gradient(145deg,#f4f9ff,#edf4fc 58%,#f8fbff)!important}
+header{background:rgba(248,252,255,.82)!important;border-bottom:1px solid #cbdced!important;box-shadow:0 8px 30px #214e7414!important;backdrop-filter:blur(24px) saturate(170%)!important}
+header .brand-emblem{background:linear-gradient(145deg,#2676bb,#102f55)!important;box-shadow:0 8px 22px #175c9a45!important}
+main nav{background:rgba(220,234,248,.76)!important;border:1px solid #c9dced!important;box-shadow:inset 0 1px #ffffff!important;backdrop-filter:blur(18px)!important}
+main nav button.active{background:linear-gradient(135deg,#fff,#eaf4ff)!important;color:#0d4e91!important;box-shadow:0 5px 16px #1b5c9622!important}
+#homePoemBanner.brand-hero{min-height:330px!important;padding:clamp(25px,4vw,48px)!important;border:1px solid #b9d5ec!important;border-radius:30px!important;background:radial-gradient(ellipse at 88% 18%,#6db9e83b,transparent 34%),linear-gradient(120deg,#092947 0%,#124d78 55%,#176e91 100%)!important;box-shadow:0 24px 64px #123d652c,inset 0 1px #ffffff35!important;color:#fff!important}
+#homePoemBanner .brand-eyebrow{color:#a9defd!important}
+#homePoemBanner .brand-eyebrow:after{content:"视觉升级 · 2026.11";display:inline-flex;align-items:center;margin-left:7px;padding:5px 9px;border:1px solid #ffffff55;border-radius:999px;background:#ffffff18;color:#e8f7ff;font-size:9px;letter-spacing:.04em}
+#homePoemBanner .brand-hero h1,#homePoemBanner .brand-hero h1 span{color:#fff!important;text-shadow:0 3px 24px #061d3a55}
+#homePoemBanner .brand-hero-subtitle{color:#d8efff!important}
+#homePoemBanner .brand-hero-description{color:#c1d9eb!important}
+#homePoemBanner .brand-primary{background:linear-gradient(110deg,#fff,#dcefff)!important;color:#10416b!important;border-color:#fff!important;box-shadow:0 8px 24px #061f3b44!important}
+#homePoemBanner .brand-secondary{background:#ffffff16!important;color:#fff!important;border-color:#ffffff70!important;backdrop-filter:blur(12px)!important}
+#homePoemBanner .brand-art-circle{background:radial-gradient(circle at 35% 28%,#ffffff,#a8d9f3 75%,#6ba8ce)!important;border:1px solid #ffffff9c!important;box-shadow:0 0 0 14px #ffffff0b,0 0 0 30px #ffffff09,0 22px 70px #041e3c66!important;transform-style:preserve-3d;animation:gsOrbFloat 7s ease-in-out infinite}
+#homePoemBanner .brand-art-icon{transform:translateZ(28px) rotate(-7deg)!important;box-shadow:0 20px 38px #05274666!important}
+#homePoemBanner .brand-art-label{color:#c0e5fa!important}
+@keyframes gsOrbFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+#overview .premium-overview,#overview .premium-recent,.panel,.sync-board{background:rgba(255,255,255,.79)!important;border:1px solid #ffffff!important;border-radius:22px!important;box-shadow:0 15px 42px #16466e12,inset 0 1px #ffffff!important;backdrop-filter:blur(20px) saturate(155%)!important;-webkit-backdrop-filter:blur(20px) saturate(155%)!important}
+#overview .premium-heading h2,.panel h2{color:#123d63!important}
+#overview .metric{background:linear-gradient(145deg,#fff,#edf6ff)!important;border:1px solid #d7e8f7!important;border-radius:17px!important;box-shadow:0 8px 22px #1b5b9210!important}
+#overview .metric .val{font-size:clamp(25px,3vw,34px)!important;color:#123e69!important}
+#overview .premium-action{background:linear-gradient(110deg,#0d3152,#176b99)!important;border:1px solid #276b98!important;box-shadow:0 13px 30px #0b35552e!important}
+#overview .premium-shortcuts button{background:linear-gradient(145deg,#fff,#f0f7ff)!important;border:1px solid #d8e7f4!important;box-shadow:0 9px 24px #1b527d10!important}
+#strategy789 .s789-panel{background:rgba(255,255,255,.82)!important;border-color:#d5e5f2!important;box-shadow:0 14px 36px #173b6312,inset 0 1px #fff!important;backdrop-filter:blur(18px)!important}
+#strategy789 .s789-hero{background:radial-gradient(ellipse at 92% 8%,#52c8df55,transparent 35%),linear-gradient(125deg,#071d3b,#124b91 58%,#087f91)!important;box-shadow:0 20px 48px #124b9135!important}
+button{transition:transform .2s ease,box-shadow .2s ease,filter .2s ease!important}
+button:active{transform:scale(.975)!important}
+@media(max-width:750px){#homePoemBanner.brand-hero{min-height:0!important;padding:25px 20px!important;border-radius:23px!important;grid-template-columns:1fr!important}#homePoemBanner .brand-art{height:155px!important;margin-top:5px}#homePoemBanner .brand-art-circle{width:128px!important;height:128px!important}#homePoemBanner .brand-art-circle:before{width:154px!important;height:154px!important}#homePoemBanner .brand-art-icon{width:78px!important;height:78px!important;border-radius:23px!important}#homePoemBanner .brand-art-icon svg{width:62px!important;height:62px!important}main nav{overflow-x:auto!important;flex-wrap:nowrap!important;scrollbar-width:none}main nav button{flex:0 0 auto!important;white-space:nowrap!important}}
+@media(prefers-reduced-motion:reduce){#homePoemBanner .brand-art-circle{animation:none!important}}
+</style>
+</head><body><header><div class="wrap"><div><div class="logo"><span class="brand-emblem" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M5 20Q20 3 35 20Q20 37 5 20Z" fill="none" stroke="#E4F4FF" stroke-width="2.7" stroke-linejoin="round"/><circle cx="20" cy="20" r="7.5" fill="#D2EBF9"/><circle cx="20" cy="20" r="3.1" fill="#4A9AC6"/></svg></span><span class="brand-wordmark">观数知微</span></div><div class="sub">INSIGHTDIGITS · 数据研究平台</div></div><div class="ref-status"><span class="ref-dot"></span><div><strong>数据状态</strong><small>请查看开奖页</small></div></div><button class="ref-refresh" type="button" aria-label="刷新开奖数据" onclick="loadAutomaticDraws()">⟳</button></div></header><main class="wrap"><nav><button class="active" data-tab="overview">数据总览</button><button data-tab="strategy789">三套策略 · 新版</button><button data-tab="filters">大模型算法排码</button><button data-tab="backtest">历史回测</button><button data-tab="tasks">任务与公告</button><button data-tab="draw">开奖动态</button></nav>
 <section id="overview"><div id="homePoemBanner" class="brand-hero" role="region" aria-label="观数知微品牌介绍">
   <div class="brand-hero-copy">
     <div class="brand-eyebrow">INSIGHTDIGITS · DATA RESEARCH</div>
