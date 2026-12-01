@@ -464,7 +464,7 @@ function onHistoryChange(hist,meta){
  if(!Array.isArray(hist)||hist.length<20)return;
  var key=hist.length+'|'+hist.slice(-10).join('/');
  if(ready&&key===lastHistoryKey){metadata=meta||metadata;get('s789Issue').textContent=currentIssue();return;}
- lastHistoryKey=key;historyRows=hist.slice();metadata=meta||null;nowBaseKey='';ready=true;recentRecords=saved();
+ lastHistoryKey=key;historyRows=hist.slice();metadata=meta||null;window.__GS_HISTORY_SNAPSHOT=historyRows.slice();nowBaseKey='';ready=true;recentRecords=saved();if(window.ExperimentalFourth&&window.ExperimentalFourth.onHistoryChange)window.ExperimentalFourth.onHistoryChange(historyRows);
  updateInputs();renderRecords();
 }
 function init(){
