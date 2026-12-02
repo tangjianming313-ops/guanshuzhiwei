@@ -1211,3 +1211,26 @@ window.addEventListener('load',function(){
 }
 
 </style>
+
+<style>
+/* Keep the complete supplied 16:9 artwork visible on the three-set landing banner */
+#strategy789 .s789-hero{
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:16 / 9!important;
+  padding:0!important;
+  background-color:#eef1f7!important;
+  background-size:contain!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+}
+@media(max-width:750px){
+  #strategy789 .s789-hero{
+    height:auto!important;
+    min-height:0!important;
+    aspect-ratio:16 / 9!important;
+    background-size:contain!important;
+  }
+}
+</style>
