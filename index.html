@@ -1162,3 +1162,29 @@ window.addEventListener('load',function(){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script></body></html>
+
+
+<style>
+/* Three-set strategy landing hero: user supplied image */
+#strategy789 .s789-hero{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  min-height:clamp(270px,42vw,420px)!important;
+  display:flex!important;flex-direction:column!important;justify-content:flex-end!important;
+  padding:clamp(22px,4vw,42px)!important;
+  background:
+    linear-gradient(90deg,rgba(5,10,24,.18),rgba(5,10,24,.05) 48%,rgba(5,10,24,.12)),
+    linear-gradient(0deg,rgba(4,9,22,.86) 0%,rgba(4,9,22,.18) 72%,rgba(4,9,22,.05) 100%),
+    url('./assets/three-sets-home.jpg') center 42%/cover no-repeat!important;
+  border:1px solid rgba(255,255,255,.25)!important;
+  box-shadow:0 20px 55px rgba(5,13,35,.22)!important;
+}
+#strategy789 .s789-hero h1{color:#fff!important;text-shadow:0 2px 12px #000b!important}
+#strategy789 .s789-hero p{color:#fff!important;text-shadow:0 1px 9px #000!important}
+#strategy789 .s789-eyebrow{color:#fff!important;text-shadow:0 1px 8px #000!important}
+#strategy789 .s789-hero-meta span{background:rgba(4,12,28,.62)!important;border-color:#ffffff55!important;color:#fff!important;backdrop-filter:blur(8px)}
+@media(max-width:750px){
+ #strategy789 .s789-hero{min-height:310px!important;padding:20px!important;background-position:center center!important}
+ #strategy789 .s789-hero h1{font-size:26px!important}
+ #strategy789 .s789-hero p{font-size:12px!important;line-height:1.65!important}
+}
+</style>
