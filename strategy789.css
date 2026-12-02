@@ -91,3 +91,11 @@
 #strategy789 #s789Breakdown .s789-pos{color:#118464;font-weight:780}
 @media(max-width:850px){#strategy789 .s789-batch-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:420px){#strategy789 .s789-batch-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#strategy789 .s789-batch-btn{padding:9px 3px;min-height:41px;font-size:10px}#strategy789 .s789-batch-text{height:215px;font-size:12px!important}}
+
+
+#strategy789 .s789-digit-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+#strategy789 .s789-digit-fields label{display:block;font-size:11px;color:#526d87}
+#strategy789 .s789-digit-fields input.s789-digit-input{box-sizing:border-box;width:100%;min-width:0;margin-top:5px;min-height:43px;padding:9px 10px;border:1px solid #cbdbea;border-radius:10px;background:#fff;color:#173b61;font:750 17px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:1px}
+#strategy789 .s789-digit-fields input.s789-digit-input:focus{outline:3px solid #b9dcff;border-color:#438de0}
+#strategy789 .s789-custom-sets .s789-set{padding:14px 12px}
+@media(max-width:750px){#strategy789 .s789-sets{grid-template-columns:1fr}#strategy789 .s789-digit-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
