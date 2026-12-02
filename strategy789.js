@@ -2,12 +2,41 @@
 (function(){
 'use strict';
 var ROOT='strategy789',KEY='gszw-strategy789-picks-v1';
-var SETS=[
- {id:'7',name:'新方案7码',digits:['0124589','0156789','0134569','0245678']},
- {id:'8',name:'新方案8码',digits:['01245678','01356789','01234569','02345678']},
- {id:'9',name:'新方案9码',digits:['012345689','012456789','012346789','012456789']}
+var DEFAULT_SETS=[
+ {id:'7',name:'第一套自定义',digits:['0124589','0156789','0134569','0245678']},
+ {id:'8',name:'第二套自定义',digits:['01245678','01356789','01234569','02345678']},
+ {id:'9',name:'第三套自定义',digits:['012345689','012456789','012346789','012456789']}
 ];
+var SETS=DEFAULT_SETS.map(function(x){return {id:x.id,name:x.name,digits:x.digits.slice()}}),SET_KEY='gszw-s789-custom-digits-v1';
 var P=['05','16','27','38','49'], ALL=10000, STAKE=.1,PRIZE=932;
+function normalizeDigits(value){var raw=String(value||'').replace(/[^0-9]/g,''),seen=new Set(),out='';for(var i=0;i<raw.length;i++)if(!seen.has(raw[i])){seen.add(raw[i]);out+=raw[i]}return out}
+function applyDigitInputs(){
+ var next=[];
+ for(var si=0;si<3;si++){var row=[];for(var pi=0;pi<4;pi++){
+  var el=get('s789Digits'+si+'_'+pi),raw=String(el&&el.value||'').replace(/[^0-9]/g,''),v=normalizeDigits(raw);
+  if(!v)throw Error('第'+(si+1)+'套'+['万位','千位','百位','十位'][pi]+'不能为空。');
+  if(v.length!==raw.length)throw Error('同一位置不能重复输入数字。');
+  row.push(v);
+ }next.push(row)}
+ SETS.forEach(function(set,i){set.digits=next[i]});
+ try{localStorage.setItem(SET_KEY,JSON.stringify(next))}catch(_){}
+ info=[];nowBaseKey='';nowPools=null;return next;
+}
+function initDigitInputs(){
+ var saved=null;try{saved=JSON.parse(localStorage.getItem(SET_KEY)||'null')}catch(_){}
+ for(var si=0;si<3;si++)for(var pi=0;pi<4;pi++){
+  var el=get('s789Digits'+si+'_'+pi);if(!el)continue;
+  el.value=saved&&saved[si]&&saved[si][pi]?normalizeDigits(saved[si][pi]):DEFAULT_SETS[si].digits[pi];
+  el.addEventListener('input',function(){this.value=this.value.replace(/[^0-9]/g,'').slice(0,10);info=[];nowBaseKey='';nowPools=null;resetMetrics();setStatus('选号已修改，点击“计算本期号码”应用。')});
+ }
+ var reset=get('s789ResetDigits');if(reset)reset.onclick=function(){
+  for(var si=0;si<3;si++)for(var pi=0;pi<4;pi++)get('s789Digits'+si+'_'+pi).value=DEFAULT_SETS[si].digits[pi];
+  try{localStorage.removeItem(SET_KEY)}catch(_){}
+  try{applyDigitInputs();initNumbers();setStatus('已恢复默认选号，请重新计算。','ok')}catch(e){setStatus(e.message,'error')}
+ };
+ applyDigitInputs();
+}
+
 var get=function(id){return document.getElementById(id)},historyRows=[],metadata=null,info=[],recentRecords=[],nowPools=null,nowBase=null,nowBaseKey='',lastHistoryKey='',ready=false,busy=false,batchIndex=0;
 var nfmt=function(n){return Number(n).toLocaleString('zh-CN',{maximumFractionDigits:2})};
 var money=function(n){return (n>=0?'+':'-')+'¥'+Math.abs(n).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})};
@@ -133,7 +162,8 @@ function issueOrIndex(index){var r=recordForIndex(index);return r&&r.issue?r.iss
 function actualHits(record,code){var n=Number(code);return record.poolBits.map(function(b){return hasCode(b,n)?1:0})}
 function missReasons(record,code){
  var a=code.split('').map(Number),issues=[],past=historyRows.slice(0,record.asOfIndex),sum=a.reduce(function(x,y){return x+y},0);
- var uncovered=SETS.filter(function(set){return !a.every(function(v,i){return set.digits[i].indexOf(String(v))>=0})}).map(function(set){return set.id+'码位置缺码'});
+ var activeSets=Array.isArray(record.sets)&&record.sets.length===3?record.sets:SETS;
+ var uncovered=activeSets.filter(function(set){return !a.every(function(v,i){return set.digits[i].indexOf(String(v))>=0})}).map(function(set){return set.id+'码位置缺码'});
  if(uncovered.length===3)issues.push('三套位置均未覆盖');
  else if(uncovered.length)issues.push(uncovered.join('、'));
  if(new Set(past.slice(-750)).has(code))issues.push('最近750期历史重复');
@@ -236,7 +266,7 @@ function savePick(){
   if(recordForIndex(historyRows.length))throw Error('本期已保存，不能覆盖原始记录。');
   if(!nowPools)preview();
   if(!nowPools)throw Error('请先计算号码池。');
-  var r={version:1,asOfIndex:historyRows.length,issue:currentIssue(),baseLast:historyRows[historyRows.length-1],pairA:p[0],pairB:p[1],filters:currentFilterSettings(),counts:nowPools.map(function(x){return x.length}),poolBits:nowPools.map(codeBits),createdAt:new Date().toISOString(),origin:'local',rule:'fixed789-750-v1',stake:STAKE,prize:PRIZE};
+  var r={version:1,asOfIndex:historyRows.length,issue:currentIssue(),baseLast:historyRows[historyRows.length-1],pairA:p[0],pairB:p[1],filters:currentFilterSettings(),sets:SETS.map(function(set){return {id:set.id,name:set.name,digits:set.digits.slice()}}),counts:nowPools.map(function(x){return x.length}),poolBits:nowPools.map(codeBits),createdAt:new Date().toISOString(),origin:'local',rule:'fixed789-750-v1',stake:STAKE,prize:PRIZE};
   var all=saved();all.push(r);store(all);recentRecords=all;
   updateInputs();renderRecords();
   setStatus('已保存本期 '+r.issue+'，对数 '+p.join('＋')+'；每套号码快照已记录在本机。','ok');
@@ -471,6 +501,7 @@ function onHistoryChange(hist,meta){
 function init(){
  if(!get(ROOT))return;
  buildPatternControls();
+ initDigitInputs();
  get('s789SumMin').onchange=saveFilterSettings;get('s789SumMax').onchange=saveFilterSettings;
  document.querySelectorAll('#s789OddPatterns input,#s789BigPatterns input').forEach(function(x){x.onchange=saveFilterSettings});
  get('s789ResetFilters').onclick=resetFilterSettings;
