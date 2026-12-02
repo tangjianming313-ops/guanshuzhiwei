@@ -471,6 +471,8 @@ async function runBacktest(){
  busy=true;get('s789RunBack').disabled=true;
  var n=Number(get('s789BackN').value),mode=get('s789BackMode').value;
  try{
+  applyDigitInputs();initNumbers();
+  if(!enabledCount())throw Error('请至少启用一套号码。');
   get('s789BackStatus').textContent='开始回测…';
   if(mode==='recorded'){backtestRecorded(n)}else if(mode==='safe-random'){await backtestSafeRandom(n)}else{await backtestSimulation(n)}
   get('s789BackStatus').textContent='回测完成。';
