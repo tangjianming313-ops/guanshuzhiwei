@@ -115,7 +115,7 @@ function setStatus(msg,type){
  e.textContent=msg;e.className='s789-status'+(type?' '+type:'');
 }
 function saved(){
- try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a.filter(function(x){return x&&Number.isInteger(x.asOfIndex)&&x.asOfIndex>=0&&x.asOfIndex<=1000000&&Array.isArray(x.counts)&&x.counts.length===3&&Array.isArray(x.poolBits)&&x.poolBits.length===3&&P.indexOf(x.pairA)!==-1&&P.indexOf(x.pairB)!==-1&&x.pairA!==x.pairB}):[]}catch(_){return []}
+ try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a.filter(function(x){var ps=x&&(Array.isArray(x.pairs)?x.pairs:[x.pairA,x.pairB].filter(Boolean));return x&&Number.isInteger(x.asOfIndex)&&x.asOfIndex>=0&&x.asOfIndex<=1000000&&Array.isArray(x.counts)&&x.counts.length===3&&Array.isArray(x.poolBits)&&x.poolBits.length===3&&Array.isArray(ps)&&ps.length>=1&&ps.length<=5&&ps.every(function(p){return typeof p==='string'&&/^\\d\\d$/.test(p)&&p[0]!==p[1]})}):[]}catch(_){return []}
 }
 function store(array){localStorage.setItem(KEY,JSON.stringify(array))}
 function codeBits(arr){
