@@ -86,9 +86,11 @@ function initNumbers(){
 }
 function baseFor(prior){
  var ten=prior.slice(-10).map(function(s){return s.split('')}),cfg=currentFilterSettings();
+ /* Exclude exact four-digit ABCD results from the 750 draws immediately before this draw. */
+ var recent750=new Set(prior.slice(-750));
  var base=[];
  for(var i=0;i<ALL;i++){
-  var e=info[i];if(!e||!filterEntry(e,cfg))continue;
+  var e=info[i];if(!e||!filterEntry(e,cfg)||recent750.has(e.s))continue;
   var clash=ten.some(function(a){var matched=0;for(var j=0;j<4;j++){if(a[j]===e.s[j])matched++}return matched>=3});
   if(!clash)base.push(e);
  }
@@ -160,7 +162,7 @@ function updateInputs(){
  if(locked){el1.value=locked.pairA;el2.value=locked.pairB;el1.disabled=true;el2.disabled=true;}
  else{el1.disabled=false;el2.disabled=false;el1.value='';el2.value='';}
  get('s789Issue').textContent=currentIssue();
- get('s789HistoryInfo').textContent='不排最近750期 · 当前已载入'+nfmt(historyRows.length)+'期开奖 · 最新前四位'+(historyRows[historyRows.length-1]||'----');
+ get('s789HistoryInfo').textContent='排除最近750期 · 当前已载入'+nfmt(historyRows.length)+'期开奖 · 最新前四位'+(historyRows[historyRows.length-1]||'----');
  get('s789Save').disabled=!!locked;
  if(locked){setStatus('本期对数已在这台设备保存并锁定：'+locked.pairA+'＋'+locked.pairB+'。开奖后将按保存的号码快照核对。','ok');preview()}
  else {setStatus('请选择两组不同对数，计算号码池后再保存本期。未保存的预览不会进入真实记录回测。');resetMetrics()}
@@ -302,7 +304,7 @@ async function backtestSimulation(n){
  var period=end-start,prize=totalHits*PRIZE;
  showResults('当前所选'+pairs.length+'组对数 · 最近'+period+'期',[
   ['命中期数',hitPeriods+' / '+period+'期'],['中奖注数',totalHits+'注'],['累计投入',strmoney(totalCost)],['模拟奖金',strmoney(prize)],['模拟净收益',money(prize-totalCost)],['最长连续不中',maxMiss+'期'],['平均每期注数',nfmt(averageSizes.reduce(function(a,b){return a+b},0)/period)]
- ],'每一期只使用该期开奖前历史；不排除最近750期号码。当前所选对数全部同时生效：'+pairs.join('、')+'。每注0.1元，中奖按932元计算。',rows.reverse(),['期号','开奖','中奖注数','三套合计注数','当期投入']);
+ ],'每一期只使用该期开奖前历史；排除开奖前最近750期出现过的完整前四位号码。当前所选对数全部同时生效：'+pairs.join('、')+'。每注0.1元，中奖按932元计算。',rows.reverse(),['期号','开奖','中奖注数','三套合计注数','当期投入']);
 }
 function historyIssueAt(index){
  var rows=metadata&&metadata.draws,latest=rows&&rows.length?rows[rows.length-1]:null;
