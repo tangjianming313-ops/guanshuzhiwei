@@ -372,7 +372,7 @@ async function backtestSafeRandom(n){
   ['平均每期注数',nfmt(totalGroups/count)+'注'],
   ['最长连续不中',maxMiss+'期'],
   ['最长连续命中',maxHit+'期']
- ],'【事后条件模拟，不是开奖前真实预测】每期根据已知开奖号码，先筛出两组都不会完整出现的对数组合，再用固定种子'+seed+'随机挑选其中1种。每期均重新排最近750期历史，三套各1倍且不去重。累计奖金'+strmoney(totalPrize)+'；平均每期7/8/9注数'+byTierGroups.map(function(v){return nfmt(v/count)}).join(' / ')+'。最长连错：'+indexName(maxMissStart)+'—'+indexName(maxMissEnd)+'；最长连中：'+indexName(maxHitStart)+'—'+indexName(maxHitEnd)+'。同一种子结果可复现，换种子可重新随机；这利用了开奖后信息，不能代表实际盈利。',
+ ],'【事后条件模拟，不是开奖前真实预测】每期根据已知开奖号码，先筛出两组都不会完整出现的对数组合，再用固定种子'+seed+'随机挑选其中1种。每期均不排除最近750期号码，三套各1倍且不去重。累计奖金'+strmoney(totalPrize)+'；平均每期7/8/9注数'+byTierGroups.map(function(v){return nfmt(v/count)}).join(' / ')+'。最长连错：'+indexName(maxMissStart)+'—'+indexName(maxMissEnd)+'；最长连中：'+indexName(maxHitStart)+'—'+indexName(maxHitEnd)+'。同一种子结果可复现，换种子可重新随机；这利用了开奖后信息，不能代表实际盈利。',
  records.slice().reverse().map(function(r){
   return [escapeHTML(historyIssueAt(r.index)),escapeHTML(r.actual),escapeHTML(r.pairA+'＋'+r.pairB),r.tiers.join('/'),r.hits+'注',nfmt(r.groups),money(r.profit),r.miss?escapeHTML(r.miss):'—'];
  }),['期号','开奖号码','本期随机排除对数','7/8/9命中','总中奖','总注数','净收益','未中原因']);
@@ -445,7 +445,7 @@ function importRecords(file){
    var items=saved(),num=0;
    incoming.forEach(function(r){
     if(!r||!Number.isInteger(r.asOfIndex)||!Array.isArray(r.poolBits)||r.poolBits.length!==3||r.poolBits.some(function(t){return typeof t!=='string'||t.length>6000})||!Array.isArray(r.counts)||r.counts.length!==3||!((Array.isArray(r.pairs)?r.pairs:[r.pairA,r.pairB].filter(Boolean)).length>=1&&(Array.isArray(r.pairs)?r.pairs:[r.pairA,r.pairB].filter(Boolean)).length<=5&&(Array.isArray(r.pairs)?r.pairs:[r.pairA,r.pairB].filter(Boolean)).every(function(p){return /^\d\d$/.test(p)&&p[0]!==p[1]}))||items.some(function(t){return t.asOfIndex===r.asOfIndex}))return;
-    items.push({version:1,asOfIndex:r.asOfIndex,issue:String(r.issue||'历史第'+(r.asOfIndex+1)+'条'),baseLast:String(r.baseLast||''),pairs:(Array.isArray(r.pairs)?r.pairs:[r.pairA,r.pairB].filter(Boolean)),pairA:r.pairA||r.pairs[0],pairB:r.pairB||r.pairs[1]||r.pairs[0],filters:r.filters&&Number.isInteger(r.filters.sumMin)&&Number.isInteger(r.filters.sumMax)?r.filters:null,counts:r.counts,poolBits:r.poolBits,createdAt:r.createdAt,origin:'imported',rule:r.rule||'fixed789-750-v1',stake:STAKE,prize:PRIZE});num++;
+    items.push({version:1,asOfIndex:r.asOfIndex,issue:String(r.issue||'历史第'+(r.asOfIndex+1)+'条'),baseLast:String(r.baseLast||''),pairs:(Array.isArray(r.pairs)?r.pairs:[r.pairA,r.pairB].filter(Boolean)),pairA:r.pairA||r.pairs[0],pairB:r.pairB||r.pairs[1]||r.pairs[0],filters:r.filters&&Number.isInteger(r.filters.sumMin)&&Number.isInteger(r.filters.sumMax)?r.filters:null,counts:r.counts,poolBits:r.poolBits,createdAt:r.createdAt,origin:'imported',rule:r.rule||'fixed789-no750-fivepairs-v2',stake:STAKE,prize:PRIZE});num++;
    });
    store(items);recentRecords=items;updateInputs();renderRecords();setStatus('成功导入'+num+'条记录。外部导入的历史期次仅用于核对，不列为本机原始记录。','ok');
   }catch(e){setStatus('导入失败：'+e.message,'error')}
