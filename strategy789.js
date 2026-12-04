@@ -289,7 +289,7 @@ function comboMasks(){
  var out=[];for(var i=0;i<5;i++)for(var j=i+1;j<5;j++)out.push({a:P[i],b:P[j],mask:(1<<i)|(1<<j)});
  return out;
 }
-async async function backtestSimulation(n){
+async function backtestSimulation(n){
  var pairs=validPairs(),totalCost=0,totalHits=0,hitPeriods=0,averageSizes=[0,0,0],rows=[],end=historyRows.length,start=Math.max(0,end-n),miss=0,maxMiss=0;
  for(var i=start;i<end;i++){
   var b=baseFor(historyRows.slice(0,i)),code=historyRows[i],e=info[Number(code)],sizes=sumCountsForPairs(b,pairs),cost=sizes.reduce(function(a,x){return a+x},0)*STAKE;
