@@ -231,7 +231,7 @@ function savePick(){
   if(recordForIndex(historyRows.length))throw Error('本期已保存，不能覆盖原始记录。');
   if(!nowPools)preview();
   if(!nowPools)throw Error('请先计算号码池。');
-  var r={version:1,asOfIndex:historyRows.length,issue:currentIssue(),baseLast:historyRows[historyRows.length-1],pairs:p.slice(),pairA:p[0],pairB:p[1],filters:currentFilterSettings(),counts:nowPools.map(function(x){return x.length}),poolBits:nowPools.map(codeBits),createdAt:new Date().toISOString(),origin:'local',rule:'fixed789-no750-fivepairs-v2',stake:STAKE,prize:PRIZE};
+  var r={version:2,asOfIndex:historyRows.length,issue:currentIssue(),baseLast:historyRows[historyRows.length-1],pairs:p.slice(),pairA:p[0],pairB:p[1],filters:currentFilterSettings(),counts:nowPools.map(function(x){return x.length}),poolBits:nowPools.map(codeBits),createdAt:new Date().toISOString(),origin:'local',rule:'fixed789-no750-fivepairs-v2',stake:STAKE,prize:PRIZE};
   var all=saved();all.push(r);store(all);recentRecords=all;
   updateInputs();renderRecords();
   setStatus('已保存本期 '+r.issue+'，对数 '+p.join('＋')+'；每套号码快照已记录在本机。','ok');
@@ -289,7 +289,7 @@ function comboMasks(){
  var out=[];for(var i=0;i<5;i++)for(var j=i+1;j<5;j++)out.push({a:P[i],b:P[j],mask:(1<<i)|(1<<j)});
  return out;
 }
-async function backtestSimulation(n){
+async async function backtestSimulation(n){
  var pairs=validPairs(),totalCost=0,totalHits=0,hitPeriods=0,averageSizes=[0,0,0],rows=[],end=historyRows.length,start=Math.max(0,end-n),miss=0,maxMiss=0;
  for(var i=start;i<end;i++){
   var b=baseFor(historyRows.slice(0,i)),code=historyRows[i],e=info[Number(code)],sizes=sumCountsForPairs(b,pairs),cost=sizes.reduce(function(a,x){return a+x},0)*STAKE;
@@ -444,8 +444,8 @@ function importRecords(file){
    if(!Array.isArray(incoming))throw Error('不是有效的选号备份。');
    var items=saved(),num=0;
    incoming.forEach(function(r){
-    if(!r||!Number.isInteger(r.asOfIndex)||!Array.isArray(r.poolBits)||r.poolBits.length!==3||r.poolBits.some(function(t){return typeof t!=='string'||t.length>6000})||!Array.isArray(r.counts)||r.counts.length!==3||P.indexOf(r.pairA)<0||P.indexOf(r.pairB)<0||r.pairA===r.pairB||items.some(function(t){return t.asOfIndex===r.asOfIndex}))return;
-    items.push({version:1,asOfIndex:r.asOfIndex,issue:String(r.issue||'历史第'+(r.asOfIndex+1)+'条'),baseLast:String(r.baseLast||''),pairA:r.pairA,pairB:r.pairB,filters:r.filters&&Number.isInteger(r.filters.sumMin)&&Number.isInteger(r.filters.sumMax)?r.filters:null,counts:r.counts,poolBits:r.poolBits,createdAt:r.createdAt,origin:'imported',rule:r.rule||'fixed789-750-v1',stake:STAKE,prize:PRIZE});num++;
+    if(!r||!Number.isInteger(r.asOfIndex)||!Array.isArray(r.poolBits)||r.poolBits.length!==3||r.poolBits.some(function(t){return typeof t!=='string'||t.length>6000})||!Array.isArray(r.counts)||r.counts.length!==3||!((Array.isArray(r.pairs)?r.pairs:[r.pairA,r.pairB].filter(Boolean)).length>=1&&(Array.isArray(r.pairs)?r.pairs:[r.pairA,r.pairB].filter(Boolean)).length<=5&&(Array.isArray(r.pairs)?r.pairs:[r.pairA,r.pairB].filter(Boolean)).every(function(p){return /^\d\d$/.test(p)&&p[0]!==p[1]}))||items.some(function(t){return t.asOfIndex===r.asOfIndex}))return;
+    items.push({version:1,asOfIndex:r.asOfIndex,issue:String(r.issue||'历史第'+(r.asOfIndex+1)+'条'),baseLast:String(r.baseLast||''),pairs:(Array.isArray(r.pairs)?r.pairs:[r.pairA,r.pairB].filter(Boolean)),pairA:r.pairA||r.pairs[0],pairB:r.pairB||r.pairs[1]||r.pairs[0],filters:r.filters&&Number.isInteger(r.filters.sumMin)&&Number.isInteger(r.filters.sumMax)?r.filters:null,counts:r.counts,poolBits:r.poolBits,createdAt:r.createdAt,origin:'imported',rule:r.rule||'fixed789-750-v1',stake:STAKE,prize:PRIZE});num++;
    });
    store(items);recentRecords=items;updateInputs();renderRecords();setStatus('成功导入'+num+'条记录。外部导入的历史期次仅用于核对，不列为本机原始记录。','ok');
   }catch(e){setStatus('导入失败：'+e.message,'error')}
