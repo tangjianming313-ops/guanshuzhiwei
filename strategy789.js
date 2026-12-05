@@ -7,7 +7,7 @@ var SETS=[
  {id:'8',name:'第二套',digits:['01245678','01356789','01234569','02345678']},
  {id:'9',name:'第三套',digits:['012345689','012456789','012346789','012456789']}
 ];
-var SET_KEY='gszw-s789-custom-sets-v1';
+var SET_KEY='gszw-s789-custom-sets-v2';
 function loadSetInputs(){
  var saved=null;try{saved=JSON.parse(localStorage.getItem(SET_KEY)||'null')}catch(_){}
  SETS.forEach(function(set,j){if(Array.isArray(saved)&&Array.isArray(saved[j])&&saved[j].length===4)set.digits=saved[j].map(String)});
@@ -16,15 +16,16 @@ function loadSetInputs(){
 function applySetInputs(){
  var next=SETS.map(function(set,j){return set.digits.map(function(_,p){
   var el=get('s789Set'+j+'Pos'+p),raw=el?String(el.value):'';
-  var value=raw.replace(/[，,\s]/g,'');
-  if(!value||!/^[0-9]+$/.test(value))throw Error('第'+(j+1)+'套'+['万位','千位','百位','十位'][p]+'请至少输入一个0–9数字。');
+  var value=raw.replace(/[，,\\s]/g,'');
+  if(value&&!/^[0-9]+$/.test(value))throw Error('第'+(j+1)+'套'+['万位','千位','百位','十位'][p]+'只能输入0–9数字。');
   return Array.from(new Set(value.split(''))).join('');
  })});
  next.forEach(function(d,j){SETS[j].digits=d});
  localStorage.setItem(SET_KEY,JSON.stringify(next));
  info=[];initNumbers();nowBaseKey='';nowPools=null;resetMetrics();
- setStatus('三套自定义数字已保存，原有筛选规则继续生效。','ok');
- if(historyRows.length&&validPairInputsPresent())preview();
+ var active=SETS.filter(function(s){return s.digits.length===4&&s.digits.every(Boolean)}).length;
+ setStatus(active+'套号码已完整填写；未填写完整的套数不会参与计算。','ok');
+ if(active&&historyRows.length&&validPairInputsPresent())preview();
 }
 var P=['05','16','27','38','49'], ALL=10000, STAKE=.1,PRIZE=932;
 var get=function(id){return document.getElementById(id)},historyRows=[],metadata=null,info=[],recentRecords=[],nowPools=null,nowBase=null,nowBaseKey='',lastHistoryKey='',ready=false,busy=false,batchIndex=0;
@@ -99,7 +100,7 @@ function initNumbers(){
   if((a[1]===a[0]+1&&a[2]===a[1]+1)||(a[2]===a[1]+1&&a[3]===a[2]+1))continue;
   if((a[1]===a[0]-1&&a[2]===a[1]-1)||(a[2]===a[1]-1&&a[3]===a[2]-1))continue;
   var tier=0;
-  SETS.forEach(function(set,j){if(a.every(function(k,p){return set.digits[p].indexOf(String(k))!==-1}))tier|=1<<j});
+  SETS.forEach(function(set,j){if(set.digits.length===4&&set.digits.every(Boolean)&&a.every(function(k,p){return set.digits[p].indexOf(String(k))!==-1}))tier|=1<<j});
   if(tier)info[i]={n:i,s:s,d:a,pairMask:bits(s),tierMask:tier};
  }
 }
@@ -210,6 +211,7 @@ function validPairs(){
 function preview(){
  try{
   if(!historyRows.length)throw Error('历史数据尚未加载。');
+  if(!SETS.some(function(s){return s.digits.length===4&&s.digits.every(Boolean)}))throw Error('请至少完整填写一套号码的万、千、百、十位；未填写完整的套数不会参与计算。');
   var pairs=validPairs();nowPools=applyPairs(baseCurrent(),pairs);
   var total=0,union=new Set();
   nowPools.forEach(function(p,j){metric('s789Count'+j,nfmt(p.length));total+=p.length;p.forEach(function(x){union.add(x)})});
